@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+  kind:
+    image: kindest/node:v1.27.3
+    container_name: kind-control-plane
+    privileged: true
+    environment:
+      - KUBECONFIG=/etc/kubernetes/admin.conf
+    volumes:
+      - kubeconfig:/root/.kube:z
+    ports:
+      - "6443:6443"
+    command:
+      - /bin/bash
+      - -c
+      - |
+        kind create cluster --name chaos-cluster --config /kind-config.yaml 2>/dev/null || true
+        tail -f /dev/null
+    healthcheck:
+      test: ["CMD", "kubectl", "get", "nodes"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  litmus:
+    image: litmuschaos/litmus:latest
+    container_name: litmus-setup
+    depends_on:
+      kind:
+        condition: service_healthy
+    environment:
+      - LITMUS_PORT=8080
+    volumes:
+      - kubeconfig:/root/.kube:ro
+      - ./scripts:/scripts:ro
+    command:
+      - /bin/bash
+      - -c
+      - |
+        kubectl apply -f https://litmuschaos.github.io/litmus/litmus-operator.yaml
+        kubectl apply -f https://litmuschaos.github.io/litmus/litmus-admin-rbac.yaml
+        kubectl wait --for=condition=ready pods --all -n litmus --timeout=120s
+        tail -f /dev/null
+    ports:
+      - "8080:8080"
+
+volumes:
+  kubeconfig:

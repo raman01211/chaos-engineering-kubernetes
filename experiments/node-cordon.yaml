@@ -1,0 +1,30 @@
+apiVersion: litmuschaos.io/v1alpha1
+kind: ChaosEngine
+metadata:
+  name: node-cordon
+  namespace: default
+spec:
+  engineState: "active"
+  annotationCheck: "false"
+  chaosServiceAccount: litmus-admin
+  experiments:
+    - name: node-cordon
+      spec:
+        components:
+          env:
+            - name: TOTAL_CHAOS_DURATION
+              value: "60"
+            - name: TARGET_NODES
+              value: ""
+            - name: NODE_LABEL
+              value: ""
+            - name: RAMP_TIME
+              value: "10"
+---
+apiVersion: litmuschaos.io/v1alpha1
+kind: ChaosResult
+metadata:
+  name: node-cordon
+  namespace: default
+  labels:
+    chaos: node-cordon

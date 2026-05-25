@@ -1,0 +1,24 @@
+# Kubernetes
+.kube/
+kubeconfig
+
+# Kind
+kind-config.yaml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.env
+*.env.local
+
+# Scripts
+*.log

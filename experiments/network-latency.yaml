@@ -1,0 +1,39 @@
+apiVersion: litmuschaos.io/v1alpha1
+kind: ChaosEngine
+metadata:
+  name: nginx-network-latency
+  namespace: default
+spec:
+  engineState: "active"
+  annotationCheck: "false"
+  appinfo:
+    appns: "default"
+    applabel: "app=nginx"
+    appkind: "deployment"
+  chaosServiceAccount: litmus-admin
+  experiments:
+    - name: pod-network-latency
+      spec:
+        components:
+          env:
+            - name: TOTAL_CHAOS_DURATION
+              value: "60"
+            - name: NETWORK_LATENCY
+              value: "2000"
+            - name: NETWORK_LATENCY_JITTER
+              value: "500"
+            - name: TARGET_PODS
+              value: ""
+            - name: PODS_AFFECTED_PERC
+              value: "50"
+            - name: RAMP_TIME
+              value: "10"
+---
+apiVersion: litmuschaos.io/v1alpha1
+kind: ChaosResult
+metadata:
+  name: nginx-network-latency
+  namespace: default
+  labels:
+    app: nginx
+    chaos: network-latency

@@ -1,6 +1,35 @@
+<div align="center">
+
 # Chaos Engineering for Kubernetes
 
+[![LitmusChaos](https://img.shields.io/badge/LitmusChaos-2.x-blueviolet?logo=litmuschaos)](https://litmuschaos.io)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-1.27+-326CE5?logo=kubernetes)](https://kubernetes.io)
+[![Kind](https://img.shields.io/badge/local-Kind-green?logo=kubernetes)](https://kind.sigs.k8s.io)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/raman01211/chaos-engineering-kubernetes/pulls)
+[![Run Locally](https://img.shields.io/badge/Run%20Locally-%E2%9A%A1-blue?style=for-the-badge)](.#quick-start)
+
 Systematic chaos engineering experiments using LitmusChaos to validate resilience of Kubernetes workloads on AKS and EKS.
+
+</div>
+
+## Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/)
+- [Kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) (`brew install kind` on macOS)
+- [kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl) (`brew install kubectl` on macOS)
+
+## Quick Start
+
+```bash
+# 1. Start local kind cluster + install LitmusChaos
+make up
+
+# 2. Run a pod-delete experiment
+make experiment-pod-delete
+
+# 3. Tear down
+make down
+```
 
 ## Experiment Types
 
